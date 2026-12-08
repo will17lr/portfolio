@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import type { TerminalScenario } from "@/data/terminalHistory";
 
@@ -5,6 +6,8 @@ interface UseTerminalAnimationOptions {
   scenario: TerminalScenario | undefined;
   enabled?: boolean;
   loop?: boolean;
+  paused?: boolean;
+  restartKey?: number;
   reducedMotion?: boolean;
   onComplete?: () => void;
 }
@@ -13,6 +16,8 @@ export function useTerminalAnimation({
   scenario,
   enabled = true,
   loop = true,
+  paused = false,
+  restartKey = 0,
   reducedMotion = false,
   onComplete,
 }: UseTerminalAnimationOptions) {
@@ -21,10 +26,28 @@ export function useTerminalAnimation({
   const [isComplete, setIsComplete] = useState(false);
 
   const onCompleteRef = useRef(onComplete);
+  const loopRef = useRef(loop);
+  const pausedRef = useRef(paused);
+
+  const controllerRef = useRef<{
+    pause: () => void;
+    resume: () => void;
+  } | null>(null);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
-  }, [onComplete]);
+    loopRef.current = loop;
+  }, [onComplete, loop]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+
+    if (paused) {
+      controllerRef.current?.pause();
+    } else {
+      controllerRef.current?.resume();
+    }
+  }, [paused]);
 
   useEffect(() => {
     setText("");
@@ -37,15 +60,73 @@ export function useTerminalAnimation({
     let actionIndex = 0;
     let charIndex = 0;
 
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let pendingCallback: (() => void) | null = null;
+    let remainingDelay = 0;
+    let startedAt = 0;
+
+    const startTimer = () => {
+      if (
+        cancelled ||
+        pausedRef.current ||
+        !pendingCallback ||
+        timer !== null
+      ) {
+        return;
+      }
+
+      startedAt = performance.now();
+
+      timer = setTimeout(() => {
+        timer = null;
+
+        const callback = pendingCallback;
+        pendingCallback = null;
+
+        if (!cancelled) {
+          callback?.();
+        }
+      }, remainingDelay);
+    };
 
     const schedule = (
       callback: () => void,
       delay: number
     ) => {
-      timer = setTimeout(() => {
-        if (!cancelled) callback();
-      }, delay);
+      pendingCallback = callback;
+      remainingDelay = delay;
+
+      startTimer();
+    };
+
+    controllerRef.current = {
+      pause: () => {
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+
+          remainingDelay = Math.max(
+            0,
+            remainingDelay -
+              (performance.now() - startedAt)
+          );
+        }
+      },
+
+      resume: () => {
+        startTimer();
+      },
+    };
+
+    const cleanup = () => {
+      cancelled = true;
+
+      if (timer !== null) {
+        clearTimeout(timer);
+      }
+
+      pendingCallback = null;
+      controllerRef.current = null;
     };
 
     // Accessibilité : affichage sans animation
@@ -66,16 +147,20 @@ export function useTerminalAnimation({
       setText(finalText);
       setIsComplete(true);
 
-      if (!loop) {
-        schedule(() => {
+      const checkCompletion = () => {
+        if (!loopRef.current) {
           onCompleteRef.current?.();
-        }, scenario.loopDelay);
-      }
-
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
+        } else {
+          schedule(
+            checkCompletion,
+            scenario.loopDelay
+          );
+        }
       };
+
+      schedule(checkCompletion, scenario.loopDelay);
+
+      return cleanup;
     }
 
     const runAction = () => {
@@ -87,7 +172,7 @@ export function useTerminalAnimation({
         setIsComplete(true);
 
         schedule(() => {
-          if (loop) {
+          if (loopRef.current) {
             actionIndex = 0;
             charIndex = 0;
 
@@ -140,7 +225,9 @@ export function useTerminalAnimation({
 
               charIndex++;
 
-              setText((previous) => previous + character);
+              setText(
+                (previous) => previous + character
+              );
 
               schedule(
                 typeCharacter,
@@ -160,17 +247,17 @@ export function useTerminalAnimation({
 
     schedule(runAction, 150);
 
-    // Nettoyage lors d'un changement d'époque
-    // ou du démontage du composant
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [scenario, enabled, loop, reducedMotion]);
+    return cleanup;
+  }, [
+    scenario,
+    enabled,
+    restartKey,
+    reducedMotion,
+  ]);
 
   return {
     text,
-    isTyping,
+    isTyping: isTyping && !paused,
     isComplete,
   };
 }

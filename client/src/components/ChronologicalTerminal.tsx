@@ -1,10 +1,9 @@
+import { useEffect, useState } from "react";
 
-import { useEffect, useRef, useState } from "react";
 import {
   Braces,
   Terminal,
-  Copy,
-  Check,
+  RotateCcw,
   Play,
   Pause,
   ChevronLeft,
@@ -66,6 +65,10 @@ export default function ChronologicalTerminal({
 }: ChronologicalTerminalProps) {
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const [isPaused, setIsPaused] = useState(false);
+
+  const [restartKey, setRestartKey] = useState(0);
+
   const [signatureIndex, setSignatureIndex] =
     useState(0);
 
@@ -75,14 +78,6 @@ export default function ChronologicalTerminal({
 
   const [reducedMotion, setReducedMotion] =
     useState(false);
-
-  const [copyStatus, setCopyStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
-
-  const copyTimeoutRef = useRef<
-    ReturnType<typeof setTimeout> | null
-  >(null);
 
   const active = chronologicalTimeline[activeIndex];
 
@@ -98,11 +93,14 @@ export default function ChronologicalTerminal({
     scenario,
     enabled: !isModern,
     loop: !isPlaying,
+    paused: isPaused,
+    restartKey,
     reducedMotion,
     onComplete: () => {
-      if (isPlaying) {
+      if (isPlaying && !isPaused) {
         onStepChange(
-          (activeIndex + 1) % chronologicalTimeline.length
+          (activeIndex + 1) %
+            chronologicalTimeline.length
         );
       }
     },
@@ -148,7 +146,7 @@ export default function ChronologicalTerminal({
 
   /* Animation machine à écrire */
   useEffect(() => {
-    if (!isModern) return;
+    if (!isModern || isPaused) return;
 
     if (reducedMotion) {
       setTypedText(currentSignature);
@@ -204,78 +202,66 @@ export default function ChronologicalTerminal({
     currentSignature,
     isModern,
     reducedMotion,
+    isPaused,
   ]);
 
-  /* Nettoyage du timer de copie */
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    setCopyStatus("idle");
-
-    if (copyTimeoutRef.current) {
-      clearTimeout(copyTimeoutRef.current);
-    }
-  }, [activeIndex]);
-
   /* Navigation manuelle */
+
   const selectStep = (index: number) => {
     setIsPlaying(false);
+    setIsPaused(false);
+    setRestartKey((previous) => previous + 1);
+  
     onStepChange(index);
   };
-
+  
   const previousStep = () => {
     selectStep(
-      (activeIndex -
-        1 +
-        chronologicalTimeline.length) %
+      (activeIndex - 1 + chronologicalTimeline.length) %
         chronologicalTimeline.length
     );
   };
-
+  
   const nextStep = () => {
     selectStep(
       (activeIndex + 1) %
         chronologicalTimeline.length
     );
   };
-
-  /* Lecture / Pause */
+  
+  /* Lecture / Pause / Reprise */
+  
   const togglePlayback = () => {
-    if (isPlaying) {
-      setIsPlaying(false);
+    if (isPaused) {
+      setIsPaused(false);
       return;
     }
-
-    onStepChange(0);
+  
+    if (isPlaying) {
+      setIsPaused(true);
+      return;
+    }
+  
+    if (isModern) {
+      onStepChange(0);
+      setRestartKey((previous) => previous + 1);
+    }
+  
     setIsPlaying(true);
   };
-
-  /* Copie du code */
-  const copyCode = async () => {
-    const codeToCopy = isModern
-      ? `${active.code}\n\nconsole.log("${currentSignature}");`
-      : active.code;
-
-    try {
-      await navigator.clipboard.writeText(codeToCopy);
-      setCopyStatus("success");
-    } catch {
-      setCopyStatus("error");
+  
+  /* Rejouer le scénario sélectionné */
+  
+  const replayScenario = () => {
+    setIsPlaying(false);
+    setIsPaused(false);
+    setRestartKey((previous) => previous + 1);
+  
+    if (isModern) {
+      setTypedText("");
+      setIsDeleting(false);
+      setSignatureIndex(0);
     }
-
-    if (copyTimeoutRef.current) {
-      clearTimeout(copyTimeoutRef.current);
-    }
-
-    copyTimeoutRef.current = setTimeout(() => {
-      setCopyStatus("idle");
-    }, 2000);
   };
 
   return (
@@ -405,7 +391,7 @@ export default function ChronologicalTerminal({
         >
           {isModern ? (
             <>
-              <pre className="whitespace-pre-wrap wrrap-break-word">
+              <pre className="whitespace-pre-wrap wrap-break-word">
                 <code>
                   <span className="text-blue-300">
                     const
@@ -468,7 +454,7 @@ export default function ChronologicalTerminal({
                     {typedText}
                   </span>
 
-                  {!reducedMotion && (
+                  {!reducedMotion && !isPaused && (
                     <span
                       aria-hidden="true"
                       className="ml-0.5 inline-block
@@ -534,6 +520,8 @@ export default function ChronologicalTerminal({
           gap-1.5 border-t border-white/10
           px-3 py-3"
       >
+        {/* Époque précédente */}
+
         <button
           type="button"
           onClick={previousStep}
@@ -548,10 +536,12 @@ export default function ChronologicalTerminal({
           <ChevronLeft size={14} />
         </button>
 
+        {/* Lecture / Pause / Reprise */}
+
         <button
           type="button"
           onClick={togglePlayback}
-          aria-pressed={isPlaying}
+          aria-pressed={isPlaying && !isPaused}
           className="flex items-center gap-1.5
             rounded-md border px-2.5 py-2
             text-[10px] font-medium
@@ -563,14 +553,20 @@ export default function ChronologicalTerminal({
             borderColor: `${active.color}40`,
           }}
         >
-          {isPlaying ? (
+          {isPlaying && !isPaused ? (
             <Pause size={13} />
           ) : (
             <Play size={13} />
           )}
 
-          {isPlaying ? "Pause" : "Lecture"}
+          {isPaused
+            ? "Reprendre"
+            : isPlaying
+              ? "Pause"
+              : "Lecture"}
         </button>
+
+        {/* Époque suivante */}
 
         <button
           type="button"
@@ -586,9 +582,13 @@ export default function ChronologicalTerminal({
           <ChevronRight size={14} />
         </button>
 
+        {/* Rejouer */}
+
         <button
           type="button"
-          onClick={copyCode}
+          onClick={replayScenario}
+          title="Rejouer cette époque"
+          aria-label="Rejouer cette époque"
           className="ml-auto flex items-center gap-1.5
             rounded-md border border-white/10
             px-2.5 py-2 text-[10px] text-gray-400
@@ -596,22 +596,8 @@ export default function ChronologicalTerminal({
             focus-visible:outline-2
             focus-visible:outline-sky-400"
         >
-          {copyStatus === "success" ? (
-            <Check
-              size={13}
-              className="text-emerald-400"
-            />
-          ) : (
-            <Copy size={13} />
-          )}
-
-          <span aria-live="polite">
-            {copyStatus === "success"
-              ? "Copié !"
-              : copyStatus === "error"
-                ? "Échec"
-                : "Copier"}
-          </span>
+          <RotateCcw size={13} />
+          <span>Rejouer</span>
         </button>
       </div>
     </div>
