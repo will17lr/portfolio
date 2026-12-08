@@ -22,6 +22,7 @@ import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
 import TemporalisShowcase from "@/components/TemporalisShowcase";
+import TemporalisMobileShowcase from "@/components/TemporalisMobileShowcase";
 import PortfolioTerminal from "@/components/PortfolioTerminal";
 
 const currentYear = new Date().getFullYear();
@@ -136,8 +137,8 @@ export default function Home() {
         </div>
 
         <div className="container">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
-            <div className="animate-fade-in-up min-w-0 w-full">
+          <div className="grid grid-cols-1 items-start lg:items-stretch gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+            <div className="animate-fade-in-up min-w-0 w-full lg:flex lg:flex-col lg:justify-evenly">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-small font-semibold text-orange-700">
                 <Sparkles size={16} />
                   Portfolio • Développement Web & Mobile
@@ -149,7 +150,7 @@ export default function Home() {
                 Développeur Full Stack Web & Mobile
               </p>
               
-              <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed">
+              <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed lg:space-y-6 xl:text-lg xl:leading-relaxed">
                 <p>
                   Diplômé en développement web et web mobile, je conçois des{" "}
                   <strong className="font-semibold text-gray-900">
@@ -226,9 +227,11 @@ export default function Home() {
       <section id="skills" className="py-20 bg-gray-50">
         <div className="container">
           <div className="mb-16" data-reveal>
-            <h2 className="text-heading-lg text-gray-900 mb-4">
-              Compétences
-            </h2>
+          <h2 className="text-heading-lg text-gray-900">
+            Compétences
+          </h2>
+
+          <div className="mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
 
             <p className="text-body text-gray-600 max-w-3xl leading-relaxed text-justify hyphens-auto">
               Je conçois et développe des applications Full Stack,
@@ -387,9 +390,12 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-20 container">
-        <div className="mb-16" data-reveal>
-          <h2 className="text-heading-lg text-gray-900 mb-4">Projets</h2>
+      <section id="projects" className="py-20 bg-white">
+        <div className="container">
+          <div className="mb-16" data-reveal>
+            <h2 className="text-heading-lg text-gray-900">Projets</h2>
+
+          <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" />
           <p className="text-body text-gray-600 max-w-2xl leading-relaxed text-justify hyphens-auto">
             Découvrez mes réalisations, de l'intégration
             d'interfaces à la conception d'applications Full Stack
@@ -399,8 +405,24 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="space-y-28">
-        <TemporalisShowcase />
+        <div className="space-y-16 lg:space-y-20">
+          <div className="space-y-12 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6 lg:p-8">
+            <TemporalisShowcase />
+            <TemporalisMobileShowcase />
+          </div>
+
+          <div>
+            <h3 className="text-heading-md text-gray-900">
+              Autres réalisations
+            </h3>
+
+            <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" />
+
+            <p className="text-body text-gray-600">
+              Mes projets de développement et d'intégration web.
+            </p>
+          </div>
+
           {/* Project 1: Kine Site */}
           <ProjectCard
             title="Kine Site"
@@ -493,6 +515,7 @@ export default function Home() {
             image={`${import.meta.env.BASE_URL}images/memory-project.png`}
             reverse
           />
+        </div>
         </div>
       </section>
 

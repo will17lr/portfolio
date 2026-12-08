@@ -61,7 +61,6 @@ const technologies = [
   "Supabase",
   "PostgreSQL",
   "PWA",
-  "Capacitor (en cours)",
   "Docker",
   "Linux",
   "Git/GitHub",
@@ -74,7 +73,6 @@ const highlights = [
   "Chronologie, souvenirs et médias",
   "Authentification et gestion des permissions (RLS)",
   "Application Web responsive et installable en PWA",
-  "Application Android dédiée en développement",
   "Tests automatisés et déploiement auto-hébergé",
 ];
 
@@ -91,12 +89,12 @@ export default function TemporalisShowcase() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-orange-500 text-sm font-semibold uppercase tracking-wider">
-            Application Full Stack Web & Mobile
+            Application Full Stack Web • Responsive • PWA
           </span>
         </div>
 
         <h3 className="text-3xl md:text-4xl font-bold">
-          Temporalis
+          Temporalis Web V3
         </h3>
 
         <p className="text-muted-foreground leading-relaxed">
@@ -107,9 +105,10 @@ export default function TemporalisShowcase() {
         </p>
 
         <p className="text-muted-foreground leading-relaxed">
-          Développé de bout en bout, ce projet associe développement
-          web et mobile, modélisation de données relationnelles,
-          sécurité, tests automatisés et infrastructure auto-hébergée.
+          Développé de bout en bout, ce projet associe une architecture
+          Full Stack, une interface responsive installable en PWA,
+          la modélisation de données relationnelles, la sécurité,
+          les tests automatisés et une infrastructure auto-hébergée.
         </p>
       </div>
 
@@ -211,16 +210,16 @@ export default function TemporalisShowcase() {
           </div>
         </div>
 
-        {/* Version Mobile */}
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
-            <Smartphone size={18} />
-            Version Android
+        {/* Version Web responsive */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
+              <Smartphone size={18} />
+              Version responsive
 
-            <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-medium text-orange-700">
-              En développement
-            </span>
-          </div>
+              <span className="rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
+                PWA
+              </span>
+            </div>
 
           <div className="mx-auto max-w-60 rounded-4xl border-4 border-slate-700 bg-slate-900 p-2 shadow-xl">
             <button
@@ -233,7 +232,7 @@ export default function TemporalisShowcase() {
             >
               <img
                 src={imagePath + currentView.mobile}
-                alt={`Temporalis Mobile - ${currentView.label}`}
+                alt={`Temporalis Web responsive - ${currentView.label}`}
                 className="w-full object-contain"
                 loading="lazy"
               />
@@ -273,28 +272,28 @@ export default function TemporalisShowcase() {
         ))}
       </div>
 
-      {/* Dépôts GitHub */}
-      <div className="flex flex-wrap gap-4">
-        <a
-          href="https://github.com/will17lr/temporalis-supabase-v3"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 transition-colors hover:border-orange-500"
-        >
-          <Github size={18} />
-          Code source Web
-        </a>
+      {/* Accès au projet */}
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="https://temporalis-server.tail10197c.ts.net/app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-medium text-white transition-all hover:bg-blue-800 hover:shadow-lg"
+          >
+            <ExternalLink size={18} />
+            Découvrir l'application
+          </a>
 
-        <a
-          href="https://github.com/will17lr/temporalis-mobile"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 transition-colors hover:border-orange-500"
-        >
-          <Github size={18} />
-          Code source Mobile
-        </a>
-      </div>
+          <a
+            href="https://github.com/will17lr/temporalis-supabase-v3"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-50"
+          >
+            <Github size={18} />
+            Code source
+          </a>
+        </div>
 
       {/* Agrandissement des captures */}
       {expandedImage && (
