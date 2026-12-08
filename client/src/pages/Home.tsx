@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   Mail,
   Github,
@@ -12,10 +12,17 @@ import {
   Terminal,
   Braces,
   Rocket,
+  Server,
+  Smartphone,
+  Container,
+  BrainCircuit,
+  Users,
 } from "lucide-react";
 import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
+import TemporalisShowcase from "@/components/TemporalisShowcase";
+import PortfolioTerminal from "@/components/PortfolioTerminal";
 
 const currentYear = new Date().getFullYear();
 const linkedInUrl = "https://www.linkedin.com/in/vogler-wilfried23/";
@@ -55,6 +62,49 @@ const DateBadge = ({ start, end }: { start: string; end: string }) => {
 };
 
 export default function Home() {
+  const [typedCode, setTypedCode] = useState("");
+
+  useEffect(() => {
+    const messages = [
+      'console.log("Code with purpose.");',
+      'console.log("Build. Test. Deploy.");',
+      'console.log("Beyond the code.");',
+      'console.log("Let\'s build together!");',
+    ];
+
+    let messageIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timeout: ReturnType<typeof setTimeout>;
+
+    const animate = () => {
+      const message = messages[messageIndex];
+
+      setTypedCode(message.slice(0, charIndex));
+
+      if (!deleting && charIndex === message.length) {
+        deleting = true;
+        timeout = setTimeout(animate, 2500);
+        return;
+      }
+
+      if (deleting && charIndex === 0) {
+        deleting = false;
+        messageIndex = (messageIndex + 1) % messages.length;
+        timeout = setTimeout(animate, 600);
+        return;
+      }
+
+      charIndex += deleting ? -1 : 1;
+
+      timeout = setTimeout(animate, deleting ? 35 : 75);
+    };
+
+    animate();
+
+    return () => clearTimeout(timeout);
+  }, []);
+
   useEffect(() => {
     const revealElements = document.querySelectorAll("[data-reveal]");
     const observer = new IntersectionObserver(
@@ -79,33 +129,48 @@ export default function Home() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-36 pb-28">
+      <section className="relative overflow-hidden pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-32 lg:pb-20">
         <div className="absolute inset-0 -z-10">
           <div className="absolute left-1/4 top-0 h-72 w-72 rounded-full bg-blue-100/40 blur-3xl"></div>
           <div className="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-orange-100/30 blur-3xl"></div>
         </div>
 
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
-            <div className="animate-fade-in-up">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+            <div className="animate-fade-in-up min-w-0 w-full">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-small font-semibold text-orange-700">
                 <Sparkles size={16} />
-                Portfolio Développeur Web Full Stack junior
+                  Portfolio • Développement Web & Mobile
               </div>
               <h1 className="text-display text-gray-900 mb-6">
                 Wilfried <span className="text-blue-700">VOGLER</span>
               </h1>
               <p className="text-lg font-semibold text-blue-700 mb-4">
-                Développeur Web Full Stack junior
+                Développeur Full Stack Web & Mobile
               </p>
-              <p className="text-body text-gray-600 mb-8 max-w-lg leading-relaxed text-justify hyphens-auto">
-                En reconversion vers le développement web, je conçois des
-                interfaces fonctionnelles et responsives avec JavaScript, React,
-                Node.js et les bases de données. Mon parcours orienté logique,
-                data et automatisation nourrit une approche rigoureuse des
-                projets web.
-              </p>
-              <div className="grid w-full max-w-xl grid-cols-1 gap-4 xs:grid-cols-2 md:max-w-lg lg:max-w-xl">
+              
+              <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed">
+                <p>
+                  Diplômé en développement web et web mobile, je conçois des{" "}
+                  <strong className="font-semibold text-gray-900">
+                    applications Full Stack
+                  </strong>
+                  , de l'interface utilisateur à l'architecture serveur,
+                  en intégrant la gestion des données, la sécurité,
+                  les tests et le déploiement.
+                </p>
+
+                <p>
+                  Mon parcours professionnel dans le soin et la distribution
+                  m'apporte une{" "}
+                  <strong className="font-semibold text-gray-900">
+                    maturité professionnelle, une rigueur et un sens du service
+                  </strong>{" "}
+                  que je mets aujourd'hui au service du développement informatique.
+                </p>
+              </div>
+
+              <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-4 xs:grid-cols-2 md:max-w-lg lg:mx-0 lg:max-w-xl">
                 <a
                   href="#contact"
                   className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-blue-700 px-6 py-3 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg"
@@ -150,115 +215,8 @@ export default function Home() {
             </div>
 
             {/* Hero Visual */}
-            <div className="block" data-reveal>
-              <div className="relative overflow-hidden rounded-lg border border-gray-200 bg-gray-950 shadow-2xl">
-                <div className="flex h-11 items-center justify-between border-b border-white/10 bg-[#1f2937] pl-4">
-                  <div className="flex items-center gap-2 text-small font-medium text-gray-200">
-                    <Terminal size={16} />
-                    <span className="hidden xs:inline">Visual Studio Code</span>
-                    <span className="xs:hidden">VS Code</span>
-                  </div>
-                  <div className="flex h-full">
-                    <span className="flex h-full w-11 items-center justify-center text-gray-300">
-                      -
-                    </span>
-                    <span className="flex h-full w-11 items-center justify-center text-gray-300">
-                      □
-                    </span>
-                    <span className="flex h-full w-11 items-center justify-center bg-red-600 text-white">
-                      ×
-                    </span>
-                  </div>
-                </div>
-
-                <div className="border-b border-white/10 bg-[#111827] px-5 py-2">
-                  <span className="inline-flex border-t-2 border-blue-500 bg-gray-950 px-4 py-2 text-small font-medium text-white">
-                    portfolio.tsx
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-4 p-4 sm:p-5">
-                  <div className="rounded-lg border border-white/10 bg-white/4 p-4">
-                    <div className="mb-4 flex items-center gap-2 text-small font-semibold text-blue-200">
-                      <Braces size={16} />
-                      buildInterface()
-                    </div>
-                    <div className="space-y-3 font-mono text-xs sm:text-sm">
-                      <p className="text-gray-500">
-                        <span className="text-blue-300">const</span> portfolio ={" "}
-                        {"{"}
-                      </p>
-                      <p className="pl-4 text-gray-300">
-                        focus:{" "}
-                        <span className="text-orange-300">
-                          'web fonctionnel'
-                        </span>
-                        ,
-                      </p>
-                      <p className="pl-4 text-gray-300">
-                        method:{" "}
-                        <span className="text-orange-300">
-                          'rigueur + curiosité'
-                        </span>
-                        ,
-                      </p>
-                      <p className="pl-4 text-gray-300">
-                        output:{" "}
-                        <span className="text-green-300">
-                          'interfaces claires'
-                        </span>
-                        <span className="typing-cursor"></span>
-                      </p>
-                      <p className="text-gray-500">{"}"}</p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    <div className="rounded-lg bg-blue-600 p-4 text-white shadow-lg">
-                      <div className="mb-3 flex items-center justify-between">
-                        <Rocket size={20} className="animate-soft-float" />
-                        <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold animate-soft-pulse">
-                          live
-                        </span>
-                      </div>
-                      <p className="text-3xl font-bold">4</p>
-                      <p className="text-small text-blue-100">
-                        projets publiés
-                      </p>
-                    </div>
-                    <div className="rounded-lg border border-orange-300/30 bg-orange-400/10 p-4">
-                      <p className="text-small font-semibold text-orange-200">
-                        Objectif
-                      </p>
-                      <p className="mt-2 text-xs leading-5 text-white sm:text-sm sm:leading-6">
-                        Relier intégration, logique métier et expérience
-                        utilisateur.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 px-4 pb-4 sm:px-5 sm:pb-5 2xl:grid-cols-4">
-                  {[
-                    ["Intégration", "Figma vers UI"],
-                    ["Responsive", "mobile-first"],
-                    ["Backend", "Node / API"],
-                    ["Data", "MongoDB / SQL"],
-                  ].map(([label, detail]) => (
-                    <div
-                      key={label}
-                      className="min-w-0 rounded-lg border border-white/10 bg-white/4 p-3"
-                    >
-                      <p className="text-xs font-semibold text-orange-200">
-                        {label}
-                      </p>
-                      <p className="mt-1 overflow-wrap-anywhere text-xs leading-5 text-gray-300">
-                        {detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="block min-w-0 w-full" data-reveal>
+              <PortfolioTerminal projectCount={5} />
             </div>
           </div>
         </div>
@@ -268,52 +226,160 @@ export default function Home() {
       <section id="skills" className="py-20 bg-gray-50">
         <div className="container">
           <div className="mb-16" data-reveal>
-            <h2 className="text-heading-lg text-gray-900 mb-4">Compétences</h2>
-            <p className="text-body text-gray-600 max-w-2xl leading-relaxed text-justify hyphens-auto">
-              Compétences en développement frontend et backend, avec une
-              pratique des interfaces responsives, des API REST et de la gestion
-              de données.
+            <h2 className="text-heading-lg text-gray-900 mb-4">
+              Compétences
+            </h2>
+
+            <p className="text-body text-gray-600 max-w-3xl leading-relaxed text-justify hyphens-auto">
+              Je conçois et développe des applications Full Stack,
+              de l'interface utilisateur à l'architecture serveur,
+              en intégrant la sécurité, les tests et le déploiement.
+              Mon parcours professionnel enrichit cette approche
+              technique par la rigueur, l'autonomie, le sens du
+              service et le travail en équipe.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+            {/* Frontend */}
             <SkillCard
               icon={<Code2 size={24} />}
               title="Frontend"
-              description="Développement d'interfaces modernes et responsives"
+              description="Développement d'interfaces modernes et interactives"
               skills={[
-                "Applications web",
-                "HTML5/CSS3",
+                "HTML5",
+                "CSS3",
                 "JavaScript",
-                "React",
                 "TypeScript",
-                "Responsive Design",
+                "React",
+                "Next.js",
+                "Tailwind CSS",
+                "Material UI",
+                "Bootstrap",
               ]}
             />
+
+            {/* Backend */}
             <SkillCard
-              icon={<Database size={24} />}
-              title="Backend & Bases de Données"
-              description="Développement serveur et gestion de données"
+              icon={<Server size={24} />}
+              title="Backend"
+              description="Architecture serveur et logique métier"
               skills={[
                 "Node.js",
                 "Express",
+                "NestJS",
                 "API REST",
-                "MongoDB",
-                "MySQL",
+                "Supabase",
+                "Server Actions",
                 "CRUD",
+                "Validation des données",
               ]}
             />
+
+            {/* Bases de données et sécurité */}
+            <SkillCard
+              icon={<Database size={24} />}
+              title="Données & Sécurité"
+              color="green"
+              description="Modélisation, gestion et protection des données"
+              skills={[
+                "PostgreSQL",
+                "MySQL",
+                "MongoDB",
+                "SQL Server",
+                "Migrations SQL",
+                "RLS",
+                "RPC",
+                "Authentification",
+                "Permissions",
+              ]}
+            />
+
+            {/* Web et Mobile */}
+            <SkillCard
+              icon={<Smartphone size={24} />}
+              title="Web & Mobile"
+              description="Développement d'applications multiplateformes"
+              skills={[
+                "Responsive Design",
+                "Mobile First",
+                "PWA",
+                "Service Workers",
+                "Web App Manifest",
+                "Capacitor",
+                "Android Studio",
+                "ADB",
+              ]}
+            />
+
+            {/* DevOps et Infrastructure */}
+            <SkillCard
+              icon={<Container size={24} />}
+              title="DevOps & Infrastructure"
+              color="cyan"
+              description="Déploiement et administration d'environnements serveur"
+              skills={[
+                "Docker",
+                "Docker Compose",
+                "Linux",
+                "Ubuntu",
+                "SSH",
+                "Tailscale",
+                "HTTPS",
+                "Auto-hébergement",
+              ]}
+            />
+
+
+            {/* Outils et Méthodologie */}
             <SkillCard
               icon={<Zap size={24} />}
-              title="Outils & Pratiques"
-              description="Méthodologies modernes et outils de développement"
+              title="Outils & Méthodologie"
+              description="Qualité logicielle et organisation du développement"
               skills={[
-                "Git/GitHub",
+                "Git",
+                "GitHub",
+                "GitLab",
                 "VS Code",
+                "Postman",
+                "Tests automatisés",
+                "Agile",
+                "Jira",
                 "Figma",
-                "Agile/Jira",
                 "UX/UI",
-                "Déploiement web",
+              ]}
+            />
+
+            {/* Intelligence artificielle */}
+            <SkillCard
+              icon={<BrainCircuit size={24} />}
+              title="Intelligence artificielle"
+              color="violet"
+              description="Développement assisté par IA, agents et expérimentation de modèles locaux"
+              skills={[
+                "GPT / Codex",
+                "Gemini / Gemini CLI",
+                "Ollama",
+                "IA locale",
+                "Développement assisté par IA",
+              ]}
+            />
+
+            {/* Compétences humaines */}
+            <SkillCard
+              icon={<Users size={24} />}
+              title="Compétences humaines"
+              color="orange"
+              description="Compétences professionnelles transférables acquises dans le soin et la distribution"
+              skills={[
+                "Rigueur",
+                "Écoute active",
+                "Adaptabilité",
+                "Travail en équipe",
+                "Autonomie",
+                "Gestion des priorités",
+                "Sens du service",
               ]}
             />
           </div>
@@ -325,12 +391,16 @@ export default function Home() {
         <div className="mb-16" data-reveal>
           <h2 className="text-heading-lg text-gray-900 mb-4">Projets</h2>
           <p className="text-body text-gray-600 max-w-2xl leading-relaxed text-justify hyphens-auto">
-            Voici mes réalisations les plus significatives, mettant en avant mes
-            compétences en développement web et web mobile.
+            Découvrez mes réalisations, de l'intégration
+            d'interfaces à la conception d'applications Full Stack
+            complètes. Ces projets illustrent la mise en pratique
+            de mes compétences techniques et ma capacité à
+            transformer un besoin en solution fonctionnelle.
           </p>
         </div>
 
         <div className="space-y-28">
+        <TemporalisShowcase />
           {/* Project 1: Kine Site */}
           <ProjectCard
             title="Kine Site"
@@ -437,11 +507,11 @@ export default function Home() {
           <div className="relative space-y-8 border-l-2 border-blue-100 pl-5 sm:pl-6">
             {/* Current Experience */}
             <div className="relative rounded-lg border border-gray-200 bg-white p-5 transition-shadow hover:shadow-lg sm:p-6">
-              <span className="absolute -left-[2.0625rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-orange-500 shadow"></span>
+              <span className="absolute -left-8.25 top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-orange-500 shadow"></span>
 
               <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="break-words text-heading-md text-gray-900">
+                  <h3 className="wrap-break-word text-heading-md text-gray-900">
                     Développeur Web Full Stack junior
                   </h3>
 
@@ -464,11 +534,11 @@ export default function Home() {
 
             {/* Past Experience */}
             <div className="relative rounded-lg border border-gray-200 bg-white p-5 transition-shadow hover:shadow-lg sm:p-6">
-              <span className="absolute -left-[2.0625rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-blue-700 shadow"></span>
+              <span className="absolute -left-8.25 top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-blue-700 shadow"></span>
 
               <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="break-words text-heading-md text-gray-900">
+                  <h3 className="wrap-break-word text-heading-md text-gray-900">
                     Technicien de Base de Données
                   </h3>
 
@@ -499,11 +569,11 @@ export default function Home() {
           <div className="relative space-y-8 border-l-2 border-blue-100 pl-5 sm:pl-6">
             {/* Current Formation */}
             <div className="relative rounded-lg border border-gray-200 bg-white p-5 transition-shadow hover:shadow-lg sm:p-6">
-              <span className="absolute -left-[2.0625rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-orange-500 shadow"></span>
+              <span className="absolute -left-8.25 top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-orange-500 shadow"></span>
 
               <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="break-words text-heading-md text-gray-900">
+                  <h3 className="wrap-break-word text-heading-md text-gray-900">
                     Formation DWWM
                   </h3>
 
@@ -529,11 +599,11 @@ export default function Home() {
 
             {/* Past Formation */}
             <div className="relative rounded-lg border border-gray-200 bg-white p-5 transition-shadow hover:shadow-lg sm:p-6">
-              <span className="absolute -left-[2.0625rem] top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-blue-700 shadow"></span>
+              <span className="absolute -left-8.25 top-7 h-3.5 w-3.5 rounded-full border-4 border-white bg-blue-700 shadow"></span>
 
               <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="break-words text-heading-md text-gray-900">
+                  <h3 className="wrap-break-word text-heading-md text-gray-900">
                     TSIG
                   </h3>
 
