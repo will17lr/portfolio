@@ -285,7 +285,7 @@ export default function ProjectCard({
           {title}
         </h3>
 
-        <p className="mb-6 text-base leading-7 text-gray-600 leading-relaxed text-justify hyphens-auto">
+        <p className="mb-6 text-base leading-7 text-gray-600 text-justify hyphens-auto">
           {description}
         </p>
 

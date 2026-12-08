@@ -16,13 +16,14 @@ import {
   currentTimelineIndex,
   signatures,
 } from "@/data/chronologicalTimeline";
+import { terminalHistory } from "@/data/terminalHistory";
+import { useTerminalAnimation } from "@/hooks/useTerminalAnimation";
 
 interface ChronologicalTerminalProps {
   activeIndex: number;
   onStepChange: (index: number) => void;
 }
 
-const PLAYBACK_DURATION = 6500;
 const TYPING_SPEED = 65;
 const DELETING_SPEED = 35;
 const MESSAGE_PAUSE = 2500;
@@ -91,6 +92,21 @@ export default function ChronologicalTerminal({
     active.id === "amstrad" || active.id === "dos";
 
   const currentSignature = signatures[signatureIndex];
+  const scenario = terminalHistory[active.id];
+
+  const { text: animatedText } = useTerminalAnimation({
+    scenario,
+    enabled: !isModern,
+    loop: !isPlaying,
+    reducedMotion,
+    onComplete: () => {
+      if (isPlaying) {
+        onStepChange(
+          (activeIndex + 1) % chronologicalTimeline.length
+        );
+      }
+    },
+  });
 
   const progress =
     ((activeIndex + 1) /
@@ -123,24 +139,7 @@ export default function ChronologicalTerminal({
     };
   }, []);
 
-  /* Lecture chronologique automatique */
-
-  useEffect(() => {
-    if (!isPlaying) return;
-
-    const timer = setTimeout(() => {
-      const nextIndex =
-        (activeIndex + 1) %
-        chronologicalTimeline.length;
-
-      onStepChange(nextIndex);
-    }, PLAYBACK_DURATION);
-
-    return () => clearTimeout(timer);
-  }, [isPlaying, activeIndex, onStepChange]);
-
-  /* Arrêt de la lecture lors du retour au portfolio */
-
+    /* Arrêt de la lecture lors du retour au portfolio */
   useEffect(() => {
     if (activeIndex === currentTimelineIndex) {
       setIsPlaying(false);
@@ -148,7 +147,6 @@ export default function ChronologicalTerminal({
   }, [activeIndex]);
 
   /* Animation machine à écrire */
-
   useEffect(() => {
     if (!isModern) return;
 
@@ -209,7 +207,6 @@ export default function ChronologicalTerminal({
   ]);
 
   /* Nettoyage du timer de copie */
-
   useEffect(() => {
     return () => {
       if (copyTimeoutRef.current) {
@@ -227,7 +224,6 @@ export default function ChronologicalTerminal({
   }, [activeIndex]);
 
   /* Navigation manuelle */
-
   const selectStep = (index: number) => {
     setIsPlaying(false);
     onStepChange(index);
@@ -250,7 +246,6 @@ export default function ChronologicalTerminal({
   };
 
   /* Lecture / Pause */
-
   const togglePlayback = () => {
     if (isPlaying) {
       setIsPlaying(false);
@@ -262,7 +257,6 @@ export default function ChronologicalTerminal({
   };
 
   /* Copie du code */
-
   const copyCode = async () => {
     const codeToCopy = isModern
       ? `${active.code}\n\nconsole.log("${currentSignature}");`
@@ -288,7 +282,7 @@ export default function ChronologicalTerminal({
     <div
       className="flex min-w-0 flex-col overflow-hidden
         rounded-xl border border-white/10
-        bg-white/[0.04]"
+        bg-white/4"
     >
       {/* En-tête de l'éditeur */}
 
@@ -349,7 +343,7 @@ export default function ChronologicalTerminal({
                   : undefined
               }
               className="flex-1 whitespace-nowrap rounded-md border
-                border-white/10 bg-white/[0.03]
+                border-white/10 bg-white/3
                 px-2.5 py-1.5 font-mono
                 text-[10px] text-gray-400
                 transition-colors hover:bg-white/10
@@ -406,12 +400,12 @@ export default function ChronologicalTerminal({
         {/* Code */}
 
         <div
-          className="min-h-[220px] p-3 font-mono
-            text-xs leading-5 sm:text-sm"
+          className="h-80 overflow-hidden p-3
+            font-mono text-xs leading-5 sm:text-sm"
         >
           {isModern ? (
             <>
-              <pre className="whitespace-pre-wrap break-words">
+              <pre className="whitespace-pre-wrap wrrap-break-word">
                 <code>
                   <span className="text-blue-300">
                     const
@@ -461,7 +455,7 @@ export default function ChronologicalTerminal({
                 className="mt-5 border-t
                   border-white/10 pt-4"
               >
-                <div className="break-words">
+                <div className="wrap-break-word">
                   <span className="text-blue-300">
                     console.log
                   </span>
@@ -491,22 +485,22 @@ export default function ChronologicalTerminal({
             </>
           ) : (
             <pre
-              className="whitespace-pre-wrap break-words"
+              className="whitespace-pre-wrap wrap-break-word"
               style={{ color: active.color }}
               >   
               <code>
                 {active.id === "javascript"
-                  ? highlightCode(active.code)
-                  : active.code}
+                  ? highlightCode(animatedText)
+                  : animatedText}
               </code>
 
-              {isRetro && (
+              {!reducedMotion && (
                 <span
                   aria-hidden="true"
-                  className="ml-1 inline-block
-                    h-3.5 w-2 animate-pulse
-                    align-middle
-                    motion-reduce:animate-none"
+                  className={`ml-0.5 inline-block h-3.5
+                    animate-pulse align-middle
+                    motion-reduce:animate-none
+                    ${isRetro ? "w-2" : "w-0.5"}`}
                   style={{
                     backgroundColor: active.color,
                   }}
@@ -520,8 +514,8 @@ export default function ChronologicalTerminal({
       {/* Commentaire historique */}
 
       <div
-        className="min-h-16 px-4 py-3
-          text-[11px] leading-relaxed text-gray-400"
+        className="h-14 px-4 py-3
+        text-[11px] leading-relaxed text-gray-400"
       >
         <span
           className="mr-1 font-mono"

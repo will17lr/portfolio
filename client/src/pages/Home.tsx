@@ -17,7 +17,13 @@ import {
   Container,
   BrainCircuit,
   Users,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
+import {
+  useSkillSound,
+  SKILL_NOTES,
+} from "@/hooks/useSkillSound";
 import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
@@ -63,6 +69,11 @@ const DateBadge = ({ start, end }: { start: string; end: string }) => {
 };
 
 export default function Home() {
+  
+  const [skillSoundEnabled, setSkillSoundEnabled] = useState(true);
+  
+  const { playNote } = useSkillSound(skillSoundEnabled);
+
   const [typedCode, setTypedCode] = useState("");
 
   useEffect(() => {
@@ -137,18 +148,20 @@ export default function Home() {
         </div>
 
         <div className="container">
-          <div className="grid grid-cols-1 items-start lg:items-stretch gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
-            <div className="animate-fade-in-up min-w-0 w-full lg:flex lg:flex-col lg:justify-evenly">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-small font-semibold text-orange-700">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-12">
+            <div className="animate-fade-in-up flex min-w-0 w-full flex-col lg:justify-between lg:self-stretch lg:py-12">
+            <div>
+              <div className="mb-5 inline-flex w-fit max-w-full self-start items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-small font-semibold text-orange-700">
                 <Sparkles size={16} />
                   Portfolio • Développement Web & Mobile
               </div>
-              <h1 className="text-display text-gray-900 mb-6">
+              <h1 className="mb-3 text-display text-gray-900">
                 Wilfried <span className="text-blue-700">VOGLER</span>
               </h1>
-              <p className="text-lg font-semibold text-blue-700 mb-4">
+              <p className="mb-6 text-lg font-semibold text-blue-700">
                 Développeur Full Stack Web & Mobile
               </p>
+            </div>
               
               <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed lg:space-y-6 xl:text-lg xl:leading-relaxed">
                 <p>
@@ -171,7 +184,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="mx-auto grid w-full max-w-xl grid-cols-1 gap-4 xs:grid-cols-2 md:max-w-lg lg:mx-0 lg:max-w-xl">
+              <div className="mx-auto grid w-full max-w-sm grid-cols-1 gap-3 lg:gap-4">
                 <a
                   href="#contact"
                   className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-blue-700 px-6 py-3 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg"
@@ -227,9 +240,38 @@ export default function Home() {
       <section id="skills" className="py-20 bg-gray-50">
         <div className="container">
           <div className="mb-16" data-reveal>
-          <h2 className="text-heading-lg text-gray-900">
-            Compétences
-          </h2>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-heading-lg text-gray-900">
+              Compétences
+            </h2>
+
+            <button
+              type="button"
+              onClick={() => setSkillSoundEnabled((previous) => !previous)}
+              aria-label="Son des compétences"
+              aria-pressed={skillSoundEnabled}
+              className={`
+                inline-flex shrink-0 items-center gap-2
+                rounded-full border px-3 py-2
+                text-xs font-medium transition-colors
+                ${
+                  skillSoundEnabled
+                    ? "border-blue-200 bg-blue-50 text-blue-700"
+                    : "border-gray-200 bg-white text-gray-500"
+                }
+              `}
+            >
+              {skillSoundEnabled ? (
+                <Volume2 size={16} />
+              ) : (
+                <VolumeX size={16} />
+              )}
+
+              <span className="hidden sm:inline">
+                {skillSoundEnabled ? "Son activé" : "Son désactivé"}
+              </span>
+            </button>
+          </div>
 
           <div className="mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
 
@@ -249,6 +291,7 @@ export default function Home() {
             <SkillCard
               icon={<Code2 size={24} />}
               title="Frontend"
+              onPlay={() => playNote(SKILL_NOTES.DO)}
               description="Développement d'interfaces modernes et interactives"
               skills={[
                 "HTML5",
@@ -267,6 +310,7 @@ export default function Home() {
             <SkillCard
               icon={<Server size={24} />}
               title="Backend"
+              onPlay={() => playNote(SKILL_NOTES.RE)}
               description="Architecture serveur et logique métier"
               skills={[
                 "Node.js",
@@ -284,6 +328,7 @@ export default function Home() {
             <SkillCard
               icon={<Database size={24} />}
               title="Données & Sécurité"
+              onPlay={() => playNote(SKILL_NOTES.MI)}
               color="green"
               description="Modélisation, gestion et protection des données"
               skills={[
@@ -303,6 +348,7 @@ export default function Home() {
             <SkillCard
               icon={<Smartphone size={24} />}
               title="Web & Mobile"
+              onPlay={() => playNote(SKILL_NOTES.FA)}
               description="Développement d'applications multiplateformes"
               skills={[
                 "Responsive Design",
@@ -320,6 +366,7 @@ export default function Home() {
             <SkillCard
               icon={<Container size={24} />}
               title="DevOps & Infrastructure"
+              onPlay={() => playNote(SKILL_NOTES.SOL)}
               color="cyan"
               description="Déploiement et administration d'environnements serveur"
               skills={[
@@ -339,6 +386,7 @@ export default function Home() {
             <SkillCard
               icon={<Zap size={24} />}
               title="Outils & Méthodologie"
+              onPlay={() => playNote(SKILL_NOTES.LA)}
               description="Qualité logicielle et organisation du développement"
               skills={[
                 "Git",
@@ -358,6 +406,7 @@ export default function Home() {
             <SkillCard
               icon={<BrainCircuit size={24} />}
               title="Intelligence artificielle"
+              onPlay={() => playNote(SKILL_NOTES.SI)}
               color="violet"
               description="Développement assisté par IA, agents et expérimentation de modèles locaux"
               skills={[
@@ -373,6 +422,7 @@ export default function Home() {
             <SkillCard
               icon={<Users size={24} />}
               title="Compétences humaines"
+              onPlay={() => playNote(SKILL_NOTES.DO_HIGH)}
               color="orange"
               description="Compétences professionnelles transférables acquises dans le soin et la distribution"
               skills={[
@@ -395,7 +445,7 @@ export default function Home() {
           <div className="mb-16" data-reveal>
             <h2 className="text-heading-lg text-gray-900">Projets</h2>
 
-          <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" />
+          <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
           <p className="text-body text-gray-600 max-w-2xl leading-relaxed text-justify hyphens-auto">
             Découvrez mes réalisations, de l'intégration
             d'interfaces à la conception d'applications Full Stack
@@ -416,7 +466,7 @@ export default function Home() {
               Autres réalisations
             </h3>
 
-            <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" />
+            <div className="section-title-line mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
 
             <p className="text-body text-gray-600">
               Mes projets de développement et d'intégration web.

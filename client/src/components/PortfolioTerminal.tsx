@@ -229,7 +229,7 @@ export default function PortfolioTerminal({
             <div
               className="rounded-xl border
                 border-amber-300/20
-                bg-amber-500/[0.08]
+                bg-amber-500/8
                 p-3 sm:p-4"
             >
               <h3
@@ -260,7 +260,7 @@ export default function PortfolioTerminal({
             <div
               key={skill.title}
               className="min-w-0 rounded-lg border
-                border-white/10 bg-white/[0.04]
+                border-white/10 bg-white/4
                 p-3 transition-colors
                 hover:border-white/20
                 hover:bg-white/[0.07]
@@ -274,7 +274,7 @@ export default function PortfolioTerminal({
               </h3>
 
               <p
-                className="break-words text-xs
+                className="wrap-break-word text-xs
                   text-gray-300"
               >
                 {skill.stack}

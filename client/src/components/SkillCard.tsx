@@ -7,6 +7,7 @@ interface SkillCardProps {
   description: string;
   skills: string[];
   color?: SkillColor;
+  onPlay?: () => void;
 }
 
 const colorStyles: Record<SkillColor, string> = {
@@ -23,12 +24,28 @@ export default function SkillCard({
   description,
   skills,
   color = "blue",
+  onPlay,
 }: SkillCardProps) {
   return (
     <div
       data-reveal
+      onClick={onPlay}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onPlay?.();
+        }
+      }}
+      role={onPlay ? "button" : undefined}
+      tabIndex={onPlay ? 0 : undefined}
+      aria-label={onPlay ? `${title} — Jouer une note` : undefined}
       className="
         group
+        cursor-pointer
+        active:scale-[0.98]
+        focus-visible:outline-2
+        focus-visible:outline-blue-500
+        motion-reduce:transition-none
         rounded-3xl
         border
         border-white/60
