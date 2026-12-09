@@ -1,4 +1,5 @@
-const CACHE_NAME = "portfolio-wilfried-v3";
+const CACHE_PREFIX = "portfolio-wilfried-";
+const CACHE_NAME = CACHE_PREFIX + "v4";
 
 const APP_SHELL = [
   "/portfolio/",
@@ -27,7 +28,7 @@ self.addEventListener("activate", (event) => {
       .then((cacheNames) => {
         return Promise.all(
           cacheNames
-            .filter((cacheName) => cacheName !== CACHE_NAME)
+            .filter((cacheName) => cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME)
             .map((cacheName) => caches.delete(cacheName))
         );
       })
@@ -46,7 +47,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Ignore les ressources qui ne viennent pas du même domaine
-  if (requestUrl.origin !== self.location.origin) {
+  if (requestUrl.origin !== self.location.origin || !requestUrl.pathname.startsWith("/portfolio/")) {
     return;
   }
 
