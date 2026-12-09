@@ -3,12 +3,11 @@ import { experiences } from "@/data/career";
 
 export default function ExperienceSection() {
   return (
-    <section
-      id="parcours"
-      className="scroll-mt-16 overflow-x-hidden bg-gray-50 py-20"
-    >
+    <section id="experience" className="overflow-x-hidden py-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8" data-reveal>
-        <h2 className="mb-12 text-heading-lg text-gray-900">Expérience</h2>
+        <h3 className="mb-8 text-heading-md text-gray-900">
+          Expérience professionnelle
+        </h3>
 
         <div className="relative space-y-8 border-l-2 border-blue-100 pl-5 sm:pl-6">
           {experiences.map(entry => (

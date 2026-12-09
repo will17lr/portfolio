@@ -342,3 +342,20 @@
   animation-play-state: paused;
   transform: scale(1.06);
 }
+
+/* Navigation anchors */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+[id^="skill-"],
+[id^="project-"] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

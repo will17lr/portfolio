@@ -1,11 +1,10 @@
+import CareerSection from "@/sections/CareerSection";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 import HeroSection from "@/sections/HeroSection";
 import SkillsSection from "@/sections/SkillsSection";
 import ProjectsSection from "@/sections/ProjectsSection";
-import ExperienceSection from "@/sections/ExperienceSection";
-import EducationSection from "@/sections/EducationSection";
 import ContactSection from "@/sections/ContactSection";
 
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -19,8 +18,7 @@ export default function Home() {
       <HeroSection />
       <SkillsSection />
       <ProjectsSection />
-      <ExperienceSection />
-      <EducationSection />
+      <CareerSection />
       <ContactSection />
       <Footer />
     </div>

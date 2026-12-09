@@ -15,12 +15,14 @@ import type SkillCard from "@/components/SkillCard";
 import { SKILL_NOTES } from "@/hooks/useSkillSound";
 
 type Skill = Omit<ComponentProps<typeof SkillCard>, "icon" | "onPlay"> & {
+  id: string;
   icon: LucideIcon;
   note: (typeof SKILL_NOTES)[keyof typeof SKILL_NOTES];
 };
 
 export const skills: Skill[] = [
   {
+    id: "skill-frontend",
     icon: Code2,
     title: "Frontend",
     note: SKILL_NOTES.DO,
@@ -38,6 +40,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-backend",
     icon: Server,
     title: "Backend",
     note: SKILL_NOTES.RE,
@@ -54,6 +57,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-donnees-securite",
     icon: Database,
     title: "Données & Sécurité",
     note: SKILL_NOTES.MI,
@@ -72,6 +76,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-web-mobile",
     icon: Smartphone,
     title: "Web & Mobile",
     note: SKILL_NOTES.FA,
@@ -88,6 +93,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-devops",
     icon: Container,
     title: "DevOps & Infrastructure",
     note: SKILL_NOTES.SOL,
@@ -105,6 +111,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-outils-methodologie",
     icon: Zap,
     title: "Outils & Méthodologie",
     note: SKILL_NOTES.LA,
@@ -123,6 +130,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-intelligence-artificielle",
     icon: BrainCircuit,
     title: "Intelligence artificielle",
     note: SKILL_NOTES.SI,
@@ -138,6 +146,7 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "skill-competences-humaines",
     icon: Users,
     title: "Compétences humaines",
     note: SKILL_NOTES.DO_HIGH,
