@@ -273,27 +273,26 @@ export default function TemporalisShowcase() {
       </div>
 
       {/* Accès au projet */}
-        <div className="flex flex-wrap gap-4">
-          <a
-            href="https://temporalis-server.tail10197c.ts.net/app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-medium text-white transition-all hover:bg-blue-800 hover:shadow-lg"
-          >
-            <ExternalLink size={18} />
-            Découvrir l'application
-          </a>
+      <div className="flex flex-wrap gap-4">
+        <a
+          href="https://temporalis-server.tail10197c.ts.net/demo?section=tree"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-medium text-white transition-colors hover:bg-blue-800"
+        >
+          <ExternalLink size={18} aria-hidden="true" />
+          Tester la démo
+        </a>
 
-          <a
-            href="https://github.com/will17lr/temporalis-supabase-v3"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-50"
-          >
-            <Github size={18} />
-            Code source
-          </a>
-        </div>
+        <a
+          href="https://temporalis-server.tail10197c.ts.net/inscription"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          Créer un compte
+        </a>
+      </div>
 
       {/* Agrandissement des captures */}
       {expandedImage && (
