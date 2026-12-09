@@ -166,7 +166,7 @@ export default function Home() {
         </div>
 
         <div className="container">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[3fr_5fr] lg:items-center lg:gap-10 xl:gap-12">
             <div className="animate-fade-in-up flex min-w-0 w-full flex-col lg:justify-between lg:self-stretch lg:py-12">
             <div>
               <div className="mb-5 inline-flex w-fit max-w-full self-start items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-small font-semibold text-orange-700">
