@@ -31,17 +31,18 @@ export function useSkillSound(enabled = true) {
 
         const oscillator = context.createOscillator();
         const gain = context.createGain();
+        const merger = context.createChannelMerger(2);
 
         const now = context.currentTime;
 
-        oscillator.type = "sine";
+        oscillator.type = "triangle";
         oscillator.frequency.setValueAtTime(frequency, now);
 
         // Attaque douce et extinction progressive
         gain.gain.setValueAtTime(0.001, now);
 
         gain.gain.exponentialRampToValueAtTime(
-          0.08,
+          1,
           now + 0.015
         );
 
@@ -51,7 +52,12 @@ export function useSkillSound(enabled = true) {
         );
 
         oscillator.connect(gain);
-        gain.connect(context.destination);
+
+        // Distribution identique sur les deux canaux
+        gain.connect(merger, 0, 0);
+        gain.connect(merger, 0, 1);
+
+        merger.connect(context.destination);
 
         oscillator.start(now);
         oscillator.stop(now + 0.26);
@@ -59,6 +65,7 @@ export function useSkillSound(enabled = true) {
         oscillator.onended = () => {
           oscillator.disconnect();
           gain.disconnect();
+          merger.disconnect();
         };
       } catch {
         // Le portfolio reste utilisable sans audio.

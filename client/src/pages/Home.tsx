@@ -27,6 +27,7 @@ import {
 import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
+import MobileSkillKeyboard from "@/components/MobileSkillKeyboard";
 import TemporalisShowcase from "@/components/TemporalisShowcase";
 import TemporalisMobileShowcase from "@/components/TemporalisMobileShowcase";
 import PortfolioTerminal from "@/components/PortfolioTerminal";
@@ -73,6 +74,23 @@ export default function Home() {
   const [skillSoundEnabled, setSkillSoundEnabled] = useState(true);
   
   const { playNote } = useSkillSound(skillSoundEnabled);
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia("(min-width: 1024px)").matches
+  );
+  
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+  
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsDesktop(event.matches);
+    };
+  
+    mediaQuery.addEventListener("change", handleChange);
+  
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
 
   const [typedCode, setTypedCode] = useState("");
 
@@ -239,7 +257,7 @@ export default function Home() {
       {/* Skills Section */}
       <section id="skills" className="py-20 bg-gray-50">
         <div className="container">
-          <div className="mb-16" data-reveal>
+          <div className="mb-6 lg:mb-16" data-reveal>
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-heading-lg text-gray-900">
               Compétences
@@ -285,13 +303,18 @@ export default function Home() {
             </p>
           </div>
 
+          {/* Mobile interactive skills */}
+          <div className="mb-8 lg:hidden">
+            <MobileSkillKeyboard onPlay={playNote} />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
             {/* Frontend */}
             <SkillCard
               icon={<Code2 size={24} />}
               title="Frontend"
-              onPlay={() => playNote(SKILL_NOTES.DO)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.DO) : undefined}
               description="Développement d'interfaces modernes et interactives"
               skills={[
                 "HTML5",
@@ -310,7 +333,7 @@ export default function Home() {
             <SkillCard
               icon={<Server size={24} />}
               title="Backend"
-              onPlay={() => playNote(SKILL_NOTES.RE)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.RE) : undefined}
               description="Architecture serveur et logique métier"
               skills={[
                 "Node.js",
@@ -328,7 +351,7 @@ export default function Home() {
             <SkillCard
               icon={<Database size={24} />}
               title="Données & Sécurité"
-              onPlay={() => playNote(SKILL_NOTES.MI)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.MI) : undefined}
               color="green"
               description="Modélisation, gestion et protection des données"
               skills={[
@@ -348,7 +371,7 @@ export default function Home() {
             <SkillCard
               icon={<Smartphone size={24} />}
               title="Web & Mobile"
-              onPlay={() => playNote(SKILL_NOTES.FA)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.FA) : undefined}
               description="Développement d'applications multiplateformes"
               skills={[
                 "Responsive Design",
@@ -366,7 +389,7 @@ export default function Home() {
             <SkillCard
               icon={<Container size={24} />}
               title="DevOps & Infrastructure"
-              onPlay={() => playNote(SKILL_NOTES.SOL)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.SOL) : undefined}
               color="cyan"
               description="Déploiement et administration d'environnements serveur"
               skills={[
@@ -386,7 +409,7 @@ export default function Home() {
             <SkillCard
               icon={<Zap size={24} />}
               title="Outils & Méthodologie"
-              onPlay={() => playNote(SKILL_NOTES.LA)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.LA) : undefined}
               description="Qualité logicielle et organisation du développement"
               skills={[
                 "Git",
@@ -406,7 +429,7 @@ export default function Home() {
             <SkillCard
               icon={<BrainCircuit size={24} />}
               title="Intelligence artificielle"
-              onPlay={() => playNote(SKILL_NOTES.SI)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.SI) : undefined}
               color="violet"
               description="Développement assisté par IA, agents et expérimentation de modèles locaux"
               skills={[
@@ -422,7 +445,7 @@ export default function Home() {
             <SkillCard
               icon={<Users size={24} />}
               title="Compétences humaines"
-              onPlay={() => playNote(SKILL_NOTES.DO_HIGH)}
+              onPlay={isDesktop ? () => playNote(SKILL_NOTES.DO_HIGH) : undefined}
               color="orange"
               description="Compétences professionnelles transférables acquises dans le soin et la distribution"
               skills={[

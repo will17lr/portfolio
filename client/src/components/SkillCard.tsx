@@ -1,5 +1,5 @@
 
-type SkillColor = "blue" | "green" | "cyan" | "violet" | "orange";
+export type SkillColor = "blue" | "green" | "cyan" | "violet" | "orange";
 
 interface SkillCardProps {
   icon: React.ReactNode;
@@ -10,7 +10,7 @@ interface SkillCardProps {
   onPlay?: () => void;
 }
 
-const colorStyles: Record<SkillColor, string> = {
+export const colorStyles: Record<SkillColor, string> = {
   blue: "bg-blue-100 text-blue-700",
   green: "bg-green-100 text-green-700",
   cyan: "bg-cyan-100 text-cyan-700",
@@ -31,9 +31,11 @@ export default function SkillCard({
       data-reveal
       onClick={onPlay}
       onKeyDown={(event) => {
+        if (!onPlay) return;
+      
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          onPlay?.();
+          onPlay();
         }
       }}
       role={onPlay ? "button" : undefined}
@@ -41,8 +43,8 @@ export default function SkillCard({
       aria-label={onPlay ? `${title} — Jouer une note` : undefined}
       className="
         group
-        cursor-pointer
-        active:scale-[0.98]
+        lg:cursor-pointer
+        lg:active:scale-[0.98]
         focus-visible:outline-2
         focus-visible:outline-blue-500
         motion-reduce:transition-none
