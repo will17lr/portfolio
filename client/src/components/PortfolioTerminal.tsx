@@ -1,13 +1,5 @@
-
 import { useState } from "react";
-import {
-  Terminal,
-  Rocket,
-  Minus,
-  Square,
-  X,
-  GitBranch,
-} from "lucide-react";
+import { Terminal, Rocket, Minus, Square, X, GitBranch } from "lucide-react";
 
 import ChronologicalTerminal from "@/components/ChronologicalTerminal";
 
@@ -17,7 +9,7 @@ import {
 } from "@/data/chronologicalTimeline";
 
 interface PortfolioTerminalProps {
-  projectCount?: number;
+  projectCount: number;
 }
 
 const technicalSkills = [
@@ -40,26 +32,22 @@ const technicalSkills = [
 ];
 
 export default function PortfolioTerminal({
-  projectCount = 5,
+  projectCount,
 }: PortfolioTerminalProps) {
-  const [activeIndex, setActiveIndex] = useState(
-    currentTimelineIndex
-  );
+  const [activeIndex, setActiveIndex] = useState(currentTimelineIndex);
 
   // Permet de réinitialiser la lecture lors
   // d'un changement d'onglet.
 
-  const [terminalVersion, setTerminalVersion] =
-    useState(0);
+  const [terminalVersion, setTerminalVersion] = useState(0);
 
   const active = chronologicalTimeline[activeIndex];
 
-  const isPortfolio =
-    activeIndex === currentTimelineIndex;
+  const isPortfolio = activeIndex === currentTimelineIndex;
 
   const selectTab = (index: number) => {
     setActiveIndex(index);
-    setTerminalVersion((previous) => previous + 1);
+    setTerminalVersion(previous => previous + 1);
   };
 
   return (
@@ -86,10 +74,7 @@ export default function PortfolioTerminal({
 
         {/* Contrôles décoratifs de la fenêtre */}
 
-        <div
-          aria-hidden="true"
-          className="flex h-full items-center"
-        >
+        <div aria-hidden="true" className="flex h-full items-center">
           <span
             className="flex h-full w-10
               items-center justify-center
@@ -127,9 +112,7 @@ export default function PortfolioTerminal({
         <button
           type="button"
           aria-pressed={isPortfolio}
-          onClick={() =>
-            selectTab(currentTimelineIndex)
-          }
+          onClick={() => selectTab(currentTimelineIndex)}
           className={`shrink-0 border-t-2
             px-4 py-3 text-xs font-semibold
             transition-colors sm:text-sm
@@ -168,7 +151,7 @@ export default function PortfolioTerminal({
       {/* Contenu principal */}
 
       <div className="p-3 sm:p-5">
-      <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* Terminal chronologique */}
 
           <ChronologicalTerminal
@@ -192,10 +175,7 @@ export default function PortfolioTerminal({
                 className="flex items-center
                   justify-between gap-2"
               >
-                <Rocket
-                  size={21}
-                  className="text-white"
-                />
+                <Rocket size={21} className="text-white" />
 
                 <span
                   className="rounded-full bg-white/20
@@ -218,9 +198,7 @@ export default function PortfolioTerminal({
                   font-medium text-blue-100
                   sm:text-sm"
               >
-                {projectCount === 1
-                  ? "projet réalisé"
-                  : "projets réalisés"}
+                {projectCount === 1 ? "projet réalisé" : "projets réalisés"}
               </p>
             </div>
 
@@ -244,8 +222,7 @@ export default function PortfolioTerminal({
                 className="text-xs leading-relaxed
                   text-gray-200 sm:text-sm"
               >
-                Concevoir des applications utiles,
-                sécurisées et évolutives.
+                Concevoir des applications utiles, sécurisées et évolutives.
               </p>
             </div>
           </div>
@@ -253,10 +230,8 @@ export default function PortfolioTerminal({
 
         {/* Compétences techniques */}
 
-        <div
-          className="mt-4 grid grid-cols-2 gap-3"
-        >
-          {technicalSkills.map((skill) => (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {technicalSkills.map(skill => (
             <div
               key={skill.title}
               className="min-w-0 rounded-lg border
@@ -298,9 +273,7 @@ export default function PortfolioTerminal({
           <span>main</span>
         </div>
 
-        <div
-          className="flex min-w-0 items-center gap-2"
-        >
+        <div className="flex min-w-0 items-center gap-2">
           <span
             className="h-1.5 w-1.5 shrink-0
               rounded-full"
@@ -309,10 +282,7 @@ export default function PortfolioTerminal({
             }}
           />
 
-          <span
-            className="truncate"
-            style={{ color: active.color }}
-          >
+          <span className="truncate" style={{ color: active.color }}>
             {active.language}
           </span>
         </div>

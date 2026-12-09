@@ -1,3 +1,4 @@
+import { projectCount } from "@/data/projects";
 import { Github, Linkedin, FileText, Sparkles } from "lucide-react";
 
 import PortfolioTerminal from "@/components/PortfolioTerminal";
@@ -102,7 +103,7 @@ export default function HeroSection() {
 
           {/* Hero Visual */}
           <div className="block min-w-0 w-full" data-reveal>
-            <PortfolioTerminal projectCount={5} />
+            <PortfolioTerminal projectCount={projectCount} />
           </div>
         </div>
       </div>
