@@ -1,4 +1,3 @@
-
 export type SkillColor = "blue" | "green" | "cyan" | "violet" | "orange";
 
 interface SkillCardProps {
@@ -30,9 +29,9 @@ export default function SkillCard({
     <div
       data-reveal
       onClick={onPlay}
-      onKeyDown={(event) => {
+      onKeyDown={event => {
         if (!onPlay) return;
-      
+
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           onPlay();
@@ -43,12 +42,12 @@ export default function SkillCard({
       aria-label={onPlay ? `${title} — Jouer une note` : undefined}
       className="
         group
-        lg:cursor-pointer
-        lg:active:scale-[0.98]
+        cursor-pointer
+        active:scale-[0.98]
         focus-visible:outline-2
         focus-visible:outline-blue-500
         motion-reduce:transition-none
-        rounded-3xl
+        h-full rounded-3xl
         border
         border-white/60
         bg-white/80
@@ -82,16 +81,12 @@ export default function SkillCard({
         {icon}
       </div>
 
-      <h3 className="text-heading-md text-gray-900 mb-2">
-        {title}
-      </h3>
+      <h3 className="text-skill-title text-gray-900 mb-2">{title}</h3>
 
-      <p className="text-small text-gray-600 mb-4">
-        {description}
-      </p>
+      <p className="text-small min-h-[3em] text-gray-600 mb-4">{description}</p>
 
       <div className="flex flex-wrap gap-2">
-        {skills.map((skill) => (
+        {skills.map(skill => (
           <span
             key={skill}
             className="

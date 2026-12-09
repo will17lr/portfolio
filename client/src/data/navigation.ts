@@ -29,7 +29,11 @@ export const navigation: NavigationGroup[] = [
     children: [
       {
         id: "project-temporalis",
-        label: "Temporalis — Web & Mobile",
+        label: "Temporalis Web V3",
+      },
+      {
+        id: "project-temporalis-mobile",
+        label: "Temporalis Mobile V1",
       },
       ...projects.map(project => ({
         id: project.id,

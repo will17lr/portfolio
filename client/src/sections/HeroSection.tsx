@@ -31,7 +31,7 @@ export default function HeroSection() {
               </p>
             </div>
 
-            <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed lg:space-y-6 xl:text-lg xl:leading-relaxed">
+            <div className="mb-6 w-full min-w-0 space-y-4 text-body text-gray-600 leading-relaxed lg:space-y-6">
               <p>
                 Diplômé en développement web et web mobile, je conçois des{" "}
                 <strong className="font-semibold text-gray-900">

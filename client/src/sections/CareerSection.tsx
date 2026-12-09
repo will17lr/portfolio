@@ -9,7 +9,7 @@ export default function CareerSection() {
 
         <div className="mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
 
-        <p className="text-body max-w-3xl text-gray-600">
+        <p className="section-description text-body leading-relaxed text-gray-600">
           Mon expérience professionnelle et mes formations illustrent
           l'évolution de mes compétences et de mon parcours vers le
           développement web et mobile.

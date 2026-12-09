@@ -143,14 +143,14 @@
 
   .text-heading-lg {
     font-family: "Geist", sans-serif;
-    font-size: 2rem;
+    font-size: clamp(1.75rem, 3vw, 2rem);
     font-weight: 700;
     line-height: 1.3;
   }
 
   .text-heading-md {
     font-family: "Geist", sans-serif;
-    font-size: 1.5rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 600;
     line-height: 1.4;
   }
@@ -167,6 +167,20 @@
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.5;
+  }
+
+  .text-project-title {
+    font-family: "Geist", sans-serif;
+    font-size: clamp(1.375rem, 2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .text-skill-title {
+    font-family: "Geist", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   /* Animations */
@@ -358,4 +372,39 @@ section[id],
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Uniformisation des huit cartes de compétences */
+.skills-uniform-grid {
+  grid-template-rows:
+    auto
+    repeat(4, minmax(0, 1fr))
+    auto
+    repeat(4, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .skills-uniform-grid {
+    grid-template-rows:
+      auto
+      repeat(2, minmax(0, 1fr))
+      auto
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .skills-uniform-grid {
+    grid-template-rows:
+      auto
+      minmax(0, 1fr)
+      auto
+      minmax(0, 1fr);
+  }
+}
+
+/* Largeur commune des introductions de sections */
+.section-description {
+  max-width: 42rem;
+  width: 100%;
 }

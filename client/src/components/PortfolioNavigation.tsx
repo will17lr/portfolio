@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Menu, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
@@ -145,10 +145,6 @@ export default function PortfolioNavigation() {
                 )}
               </div>
 
-              {active && (
-                <div className="absolute inset-x-2 -bottom-1 h-0.5 rounded-full bg-blue-700" />
-              )}
-
               {item.children && open && (
                 <div
                   id={`nav-panel-${item.id}`}
@@ -190,9 +186,16 @@ export default function PortfolioNavigation() {
 
       {/* Mobile */}
       <div className="flex items-center gap-2 md:hidden">
-        <span className="max-w-40 truncate rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-          {activeLabel}
-        </span>
+      <button
+          type="button"
+          onClick={() => navigate(activeSection)}
+          aria-label={`Revenir au début de la rubrique ${activeLabel}`}
+          title={`Retour au début : ${activeLabel}`}
+          className="inline-flex max-w-40 items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-100 active:scale-95 focus-visible:ring-2 focus-visible:ring-blue-700"
+        >
+          <ArrowUp size={13} className="shrink-0" aria-hidden="true" />
+          <span className="truncate">{activeLabel}</span>
+        </button>
 
         <button
           ref={burgerRef}

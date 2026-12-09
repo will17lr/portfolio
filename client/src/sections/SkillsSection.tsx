@@ -64,10 +64,10 @@ export default function SkillsSection() {
 
           <div className="mt-4 mb-6 h-1 w-35 rounded-full bg-linear-to-r from-sky-500 to-indigo-500" />
 
-          <p className="text-body max-w-3xl leading-relaxed text-gray-600">
-            De la conception au déploiement, mes compétences couvrent l'ensemble
-            du cycle de développement d'applications web et mobile. Elles
-            associent expertise technique et savoir-faire professionnel.
+          <p className="section-description text-body leading-relaxed text-gray-600">
+            De la conception au déploiement, je mobilise des compétences
+            techniques et humaines pour développer des applications web et
+            mobile complètes.
           </p>
         </div>
 
@@ -76,33 +76,31 @@ export default function SkillsSection() {
           <MobileSkillKeyboard onPlay={playNote} />
         </div>
 
-        <div className="space-y-10">
+        <div className="skills-uniform-grid grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {[
             {
-              title: "Développement applicatif",
+              title: "Développement web et mobile",
               items: skills.slice(0, 4),
             },
             {
-              title: "Environnement et pratiques professionnelles",
+              title: "Outils et pratiques professionnelles",
               items: skills.slice(4),
             },
           ].map(group => (
-            <div key={group.title}>
-              <h3 className="mb-5 text-heading-md text-gray-900">
+            <div key={group.title} className="contents">
+              <h3 className="col-span-full self-end text-heading-md text-gray-900">
                 {group.title}
               </h3>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-                {group.items.map(({ id, icon: Icon, note, ...skill }) => (
-                  <div key={id} id={id} className="min-w-0">
-                    <SkillCard
-                      {...skill}
-                      icon={<Icon size={24} />}
-                      onPlay={isDesktop ? () => playNote(note) : undefined}
-                    />
-                  </div>
-                ))}
-              </div>
+              {group.items.map(({ id, icon: Icon, note, ...skill }) => (
+                <div key={id} id={id} className="h-full min-w-0">
+                  <SkillCard
+                    {...skill}
+                    icon={<Icon size={24} />}
+                    onPlay={isDesktop ? () => playNote(note) : undefined}
+                  />
+                </div>
+              ))}
             </div>
           ))}
         </div>
