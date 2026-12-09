@@ -1,4 +1,4 @@
-export type TerminalAction =
+type TerminalAction =
   | { type: "clear" }
   | { type: "print"; text: string }
   | { type: "type"; text: string; speed?: number }

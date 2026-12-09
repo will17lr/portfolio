@@ -82,6 +82,6 @@ export const projects: ComponentProps<typeof ProjectCard>[] = [
 ];
 
 // Temporalis Web et Mobile constituent un seul projet.
-export const featuredProjectCount = 1;
+const featuredProjectCount = 1;
 
 export const projectCount = projects.length + featuredProjectCount;

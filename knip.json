@@ -1,0 +1,10 @@
+{
+  "entry": [
+    "client/src/main.tsx",
+    "client/public/sw.js"
+  ],
+  "project": [
+    "client/src/**/*.{ts,tsx,css}",
+    "server/**/*.ts"
+  ]
+}
