@@ -10,6 +10,7 @@ import {
   Terminal,
   Github,
   ExternalLink,
+  UserPlus,
   X,
   ChevronLeft,
   ChevronRight,
@@ -220,7 +221,7 @@ export default function TemporalisShowcase() {
       {/* Galerie Web et Mobile */}
       <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] items-start gap-6">
         {/* Version Web */}
-        <div className="space-y-3">
+        <div className="order-1 space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
             <Monitor size={18} />
             Version Web
@@ -281,7 +282,7 @@ export default function TemporalisShowcase() {
         </div>
 
         {/* Version Web responsive */}
-        <div className="space-y-3">
+        <div className="order-3 space-y-3 md:order-2">
           <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
             <Smartphone size={18} />
             Version responsive
@@ -305,12 +306,11 @@ export default function TemporalisShowcase() {
                 loading="lazy"
               />
             </button>
-          </div>
         </div>
       </div>
 
       {/* Navigation rapide des captures */}
-      <div className="flex select-none flex-wrap items-center justify-center gap-4">
+      <div className="order-2 flex select-none flex-wrap items-center justify-center gap-4 md:order-3 md:col-span-2">
         <button
           type="button"
           onClick={() => changeView(-1)}
@@ -338,6 +338,7 @@ export default function TemporalisShowcase() {
           <ChevronRight size={22} />
         </button>
       </div>
+    </div>
 
       {/* Fonctionnalités */}
       <div className="space-y-4">
@@ -369,14 +370,14 @@ export default function TemporalisShowcase() {
       </div>
 
       {/* Accès au projet */}
-      <div className="flex flex-wrap gap-4">
+      <div className="mx-auto grid max-w-[95%] grid-cols-2 gap-3 lg:mx-0 lg:flex lg:max-w-none lg:flex-wrap lg:gap-4">
         <a
           href="https://temporalis-server.tail10197c.ts.net/demo?section=tree"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-medium text-white transition-colors hover:bg-blue-800"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-2 py-2 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] lg:w-auto lg:px-5 lg:py-3 lg:text-base"
         >
-          <ExternalLink size={18} aria-hidden="true" />
+          <ExternalLink size={18} className="shrink-0" aria-hidden="true" />
           Tester la démo
         </a>
 
@@ -384,8 +385,9 @@ export default function TemporalisShowcase() {
           href="https://temporalis-server.tail10197c.ts.net/inscription"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 font-medium text-foreground transition-colors hover:bg-muted"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-border px-2 py-2 text-sm font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-muted active:scale-[0.98] lg:w-auto lg:px-5 lg:py-3 lg:text-base"
         >
+          <UserPlus size={18} className="shrink-0" aria-hidden="true" />
           Créer un compte
         </a>
       </div>

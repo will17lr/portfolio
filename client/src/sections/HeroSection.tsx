@@ -1,5 +1,5 @@
 import { projectCount } from "@/data/projects";
-import { Github, Linkedin, FileText, Sparkles } from "lucide-react";
+import { Github, Linkedin, FileText, Sparkles, Mail } from "lucide-react";
 
 import PortfolioTerminal from "@/components/PortfolioTerminal";
 
@@ -57,9 +57,14 @@ export default function HeroSection() {
             <div className="mx-auto grid w-full max-w-sm grid-cols-1 gap-3 lg:gap-4">
               <a
                 href="#contact"
-                className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-blue-700 px-6 py-3 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-700 px-6 py-3 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg"
               >
-                Me contacter
+              <Mail
+                size={20}
+                className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+              Me contacter
               </a>
 
               <a
