@@ -41,10 +41,8 @@ const browser = await chromium.launch({
 });
 
 try {
-  // Régénérer uniquement les captures mobiles.
-  for (const profile of profiles.filter(
-    (profile) => profile.name === "mobile"
-  )) {
+  // Régénérer les captures mobiles et desktop.
+  for (const profile of profiles) {
     const { name, ...options } = profile;
 
     const context = await browser.newContext({
@@ -117,4 +115,6 @@ try {
   await browser.close();
 }
 
-console.log("Les trois captures mobiles PWA ont été générées.");
+console.log(
+  `Les ${profiles.length * captures.length} captures PWA ont été générées.`
+);
