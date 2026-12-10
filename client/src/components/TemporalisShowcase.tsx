@@ -15,43 +15,43 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-const imagePath = `${import.meta.env.BASE_URL}images/temporalis/`;
+const imagePath = `${import.meta.env.BASE_URL}images/temporalis-preview/`;
 
 const views = [
   {
     id: "dashboard",
     label: "Accueil",
     icon: LayoutDashboard,
-    web: "temporalis-dashboard.png",
-    mobile: "temporalis-mobile-dashboard.png",
+    web: "desktop-dashboard.png",
+    mobile: "mobile-dashboard.png",
   },
   {
     id: "tree",
     label: "Arbre",
     icon: GitBranch,
-    web: "temporalis-tree.png",
-    mobile: "temporalis-mobile-tree.png",
+    web: "desktop-tree.png",
+    mobile: "mobile-tree.png",
   },
   {
     id: "tree-full",
     label: "Arbre complet",
     icon: Maximize2,
-    web: "temporalis-tree-full.png",
-    mobile: "temporalis-mobile-tree-full.png",
+    web: "desktop-tree-full.png",
+    mobile: "mobile-tree-full.png",
   },
   {
     id: "timeline",
     label: "Chronologie",
     icon: CalendarDays,
-    web: "temporalis-timeline.png",
-    mobile: "temporalis-mobile-timeline.png",
+    web: "desktop-timeline.png",
+    mobile: "mobile-timeline.png",
   },
   {
     id: "memories",
     label: "Souvenirs",
     icon: Images,
-    web: "temporalis-memories.png",
-    mobile: "temporalis-mobile-memories.png",
+    web: "desktop-memories.png",
+    mobile: "mobile-memories.png",
   },
 ];
 
@@ -262,7 +262,7 @@ export default function TemporalisShowcase() {
             <button
               type="button"
               onClick={() => setExpandedDevice("web")}
-              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden"
+              className="group relative block aspect-3/2 w-full cursor-zoom-in overflow-hidden"
               aria-label="Agrandir la capture Web"
             >
               <img
@@ -294,13 +294,13 @@ export default function TemporalisShowcase() {
             <button
               type="button"
               onClick={() => setExpandedDevice("mobile")}
-              className="relative block w-full cursor-zoom-in overflow-hidden rounded-[1.4rem]"
+              className="relative block aspect-9/16 w-full cursor-zoom-in overflow-hidden rounded-[1.4rem]"
               aria-label="Agrandir la capture mobile"
             >
               <img
                 src={imagePath + currentView.mobile}
                 alt={`Temporalis Web responsive - ${currentView.label}`}
-                className="w-full select-none object-contain"
+                className="h-full w-full select-none object-contain"
                 draggable={false}
                 loading="lazy"
               />
