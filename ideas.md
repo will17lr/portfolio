@@ -1,4 +1,4 @@
-# Idées de Design pour le Portfolio - Développeur Web Junior
+# Idées de Design pour le Portfolio - Développeur Full Stack Web & Mobile
 
 ## Approche Sélectionnée : Modern Minimal avec Accent Technique
 

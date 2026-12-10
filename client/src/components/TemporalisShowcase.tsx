@@ -262,13 +262,13 @@ export default function TemporalisShowcase() {
             <button
               type="button"
               onClick={() => setExpandedDevice("web")}
-              className="group relative block w-full cursor-zoom-in"
+              className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden"
               aria-label="Agrandir la capture Web"
             >
               <img
                 src={imagePath + currentView.web}
                 alt={`Temporalis Web - ${currentView.label}`}
-                className="w-full select-none object-contain"
+                className="h-full w-full select-none object-contain"
                 draggable={false}
                 loading="lazy"
               />
