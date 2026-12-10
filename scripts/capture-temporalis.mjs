@@ -55,9 +55,7 @@ const browser = await chromium.launch({
 });
 
 try {
-    for (const profile of profiles.filter(
-        (profile) => profile.name === "mobile"
-      )) {
+    for (const profile of profiles) {
     const { name, ...options } = profile;
 
     console.log(`\n--- Captures ${name} ---`);
@@ -70,9 +68,7 @@ try {
     try {
       const page = await context.newPage();
 
-      for (const capture of captures.filter(
-        (capture) => capture.name === "tree"
-      )) {
+      for (const capture of captures) {
         console.log(`Préparation : ${capture.name}`);
 
         await page.goto(`${baseURL}${capture.route}`, {
