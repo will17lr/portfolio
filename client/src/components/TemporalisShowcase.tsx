@@ -375,9 +375,12 @@ export default function TemporalisShowcase() {
           href="https://temporalis-server.tail10197c.ts.net/demo?section=tree"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-2 py-2 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] lg:w-auto lg:px-5 lg:py-3 lg:text-base"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-blue-700 px-2 py-2 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] lg:w-auto lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
         >
-          <ExternalLink size={18} className="shrink-0" aria-hidden="true" />
+          <ExternalLink
+            className="size-4 shrink-0 lg:size-18px"
+            aria-hidden="true"
+          />
           Tester la démo
         </a>
 
@@ -385,9 +388,12 @@ export default function TemporalisShowcase() {
           href="https://temporalis-server.tail10197c.ts.net/inscription"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-border px-2 py-2 text-sm font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-muted active:scale-[0.98] lg:w-auto lg:px-5 lg:py-3 lg:text-base"
+          className="inline-flex min-h-10 w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl border border-border px-2 py-2 text-sm font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-muted active:scale-[0.98] lg:w-auto lg:gap-2 lg:px-5 lg:py-3 lg:text-base"
         >
-          <UserPlus size={18} className="shrink-0" aria-hidden="true" />
+          <UserPlus
+            className="size-4 shrink-0 lg:size-18px"
+            aria-hidden="true"
+          />
           Créer un compte
         </a>
       </div>
