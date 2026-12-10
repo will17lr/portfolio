@@ -1,8 +1,9 @@
+
 {
   "id": "/portfolio/",
   "name": "Portfolio Wilfried Vogler",
   "short_name": "Portfolio",
-  "description": "Portfolio de Wilfried Vogler, développeur Full Stack Web et Mobile.",
+  "description": "Découvrez mon portfolio de développeur Full Stack Web et Mobile, mes compétences techniques, mes réalisations et mon parcours professionnel.",
   "lang": "fr",
   "start_url": "/portfolio/",
   "scope": "/portfolio/",
@@ -33,6 +34,50 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/screenshots/mobile-home.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Accueil et présentation"
+    },
+    {
+      "src": "images/screenshots/mobile-skills.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Compétences techniques"
+    },
+    {
+      "src": "images/screenshots/mobile-projects.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Présentation de Temporalis"
+    },
+    {
+      "src": "images/screenshots/desktop-home.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Accueil et présentation"
+    },
+    {
+      "src": "images/screenshots/desktop-skills.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Compétences techniques"
+    },
+    {
+      "src": "images/screenshots/desktop-projects.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Présentation de Temporalis"
     }
   ]
 }
